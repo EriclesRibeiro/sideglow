@@ -4,7 +4,7 @@
 
 ## Resumo Executivo
 
-Sideglow é um app desktop para Windows que ajuda desenvolvedores a consultar, sem alternar entre abas do navegador, os work items atribuídos a eles no Azure DevOps Services. O MVP reúne Tasks e Bugs ativos de uma organização em uma lista somente para leitura, organizada por projeto e acessível rapidamente. Comentários serão incluídos apenas se puderem ser carregados sob demanda sem ampliar significativamente as permissões ou a complexidade. O primeiro uso será validado pelo autor em seu projeto pessoal.
+Sideglow é um app desktop para Windows que ajuda desenvolvedores a consultar, sem alternar entre abas do navegador, os work items atribuídos a eles no Azure DevOps Services. O MVP reúne Tasks e Bugs ativos de uma organização em uma lista somente para leitura, organizada por projeto e acessível rapidamente. Comentários ficam para versões futuras. O primeiro uso será validado pelo autor em seu projeto pessoal.
 
 ## Problema
 
@@ -12,7 +12,7 @@ Hoje, para localizar tarefas atribuídas e acompanhar o trabalho no Azure DevOps
 
 ## Solução
 
-Um app desktop local consulta diretamente uma organização do Azure DevOps Services usando um PAT somente de leitura, mantido no cofre de credenciais do Windows. A identidade associada ao PAT determina quais itens são exibidos. A tela inicial agrupa Tasks e Bugs ativos por projeto; permite filtrar por projeto, sprint do projeto selecionado, tipo e estado, buscar por título ou ID e abrir detalhes sem sair do app. Comentários são opcionais e carregados apenas após uma ação explícita, se a validação técnica confirmar que são simples de suportar. Os dados dos work items não são persistidos localmente; indisponibilidade de rede ou do Azure deve resultar em erro claro e opção para tentar novamente.
+Um app desktop local consulta diretamente uma organização do Azure DevOps Services usando um PAT somente de leitura, mantido no cofre de credenciais do Windows. A identidade associada ao PAT determina quais itens são exibidos. A tela inicial agrupa Tasks e Bugs ativos por projeto; permite filtrar por projeto, sprint do projeto selecionado, tipo e estado, buscar por título ou ID e abrir detalhes sem sair do app. Os estados são exibidos com os nomes do Azure e classificados pela `stateCategory`; no processo atual, `PR Approval` pertence a `Resolved` e `Cancelled` a `Removed`. Comentários não fazem parte da primeira entrega. Os dados dos work items não são persistidos localmente; indisponibilidade de rede ou do Azure deve resultar em erro claro e opção para tentar novamente.
 
 ## O Que Torna Isto Diferente
 
@@ -30,9 +30,9 @@ Desenvolvedor individual que usa Azure DevOps Services e precisa consultar Tasks
 
 ## Escopo
 
-**Dentro:** app desktop para Windows; Azure DevOps Services; uma organização e todos os projetos acessíveis pelo PAT; Tasks e Bugs atribuídos à identidade do PAT; leitura sem alterações; lista agrupada por projeto (ordem alfabética, grupos expandidos e contagem de itens); itens ativos por padrão; filtros por projeto, tipo e estado; filtro de sprint por projeto selecionado (sprint atual por padrão, com opção de todas as sprints); busca por título e ID; ordenação por prioridade e depois atualização (sem prioridade fica por último); detalhes com descrição, tags, caminho de área e iteração; link opcional para o item no Azure DevOps; atualização ao abrir e manual; preferências e filtros salvos localmente; erro claro e retry quando a rede ou o Azure estiver indisponível. Comentários somente leitura, carregados sob demanda, 20 mais recentes primeiro e opção de carregar mais, **condicionais à validação de que não exigem permissões adicionais ou complexidade significativa**.
+**Dentro:** app desktop para Windows; Azure DevOps Services; uma organização e todos os projetos acessíveis pelo PAT; Tasks e Bugs atribuídos à identidade do PAT; leitura sem alterações; lista agrupada por projeto (ordem alfabética, grupos expandidos e contagem de itens); itens ativos por padrão; filtros por projeto, tipo e estado; filtro de sprint por projeto selecionado (sprint atual por padrão, com opção de todas as sprints); busca por título e ID; ordenação por prioridade e depois atualização (sem prioridade fica por último); detalhes com descrição, tags, caminho de área e iteração; link opcional para o item no Azure DevOps; atualização ao abrir e manual; preferências e filtros salvos localmente; erro claro e retry quando a rede ou o Azure estiver indisponível.
 
-**Fora:** Releases (avaliar para uma versão posterior, em área separada); Azure DevOps Server/on-premises; múltiplas organizações; edição de work items; IA ou interface conversacional; notificações; cache persistente dos work items. Esses limites mantêm o MVP focado em consulta pessoal de Tasks.
+**Fora:** Releases (avaliar para uma versão posterior, em área separada); Azure DevOps Server/on-premises; múltiplas organizações; edição de work items; IA ou interface conversacional; notificações; cache persistente dos work items; comentários somente leitura (avaliar após a V1). Esses limites mantêm o MVP focado em consulta pessoal de Tasks.
 
 ## Visão
 
@@ -40,7 +40,7 @@ Desenvolvedor individual que usa Azure DevOps Services e precisa consultar Tasks
 
 ## Questões Abertas
 
-- Confirmar os escopos mínimos de leitura do PAT e as APIs do Azure DevOps necessárias para itens e identidade; validar comentários e adiá-los se exigirem permissões adicionais ou complexidade significativa.
-- Validar nos projetos usados pelo autor como categorias de estado, prioridades e iterações são fornecidas; mostrar valores do Azure DevOps e adiar mapeamentos personalizados por projeto.
-- Confirmar via API as categorias de `PR Approval` e `Cancelled` e a regra de iteração atual por projeto antes de implementar o filtro de sprint.
-- Validar as metas de sucesso com uso real; os limites numéricos acima são hipóteses iniciais, não resultados observados.
+- Confirmar os escopos mínimos de leitura do PAT e as APIs do Azure DevOps necessárias para projetos, identidade, work items, iterações e metadados de processo em spike no HLD.
+- Validar nos projetos usados pelo autor se prioridades e iterações são fornecidas; mostrar os valores do Azure DevOps e adiar mapeamentos personalizados por projeto.
+- Confirmar no HLD o fuso horário e a API para obter as iterações do projeto por data.
+- Validar as metas de sucesso com uso real; os limites numéricos acima são hipóteses iniciais, não resultados observados. Metas numéricas de desempenho serão medidas com dados reais antes da aprovação da V1.
