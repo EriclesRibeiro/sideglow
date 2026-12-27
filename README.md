@@ -2,12 +2,17 @@
 
 Sideglow é um app desktop para Windows que ajuda desenvolvedores a consultar Tasks e Bugs atribuídos a si no Azure DevOps Services. O escopo e as hipóteses do MVP estão em [`docs/project/brief.md`](docs/project/brief.md).
 
+## Status
+
+O design visual e o PRD do MVP estão aprovados. As próximas etapas são o HLD e o LLD antes de definir a stack de implementação.
+
 ## Documentação
 
 - [`docs/project/brief.md`](docs/project/brief.md): problema, público, escopo e hipóteses do MVP.
 - [`docs/design.md`](docs/design.md): direção visual aprovada, artefatos no Paper e estados de interface.
+- [`docs/project/prd.md`](docs/project/prd.md): requisitos e critérios de aceite do MVP aprovados.
 - [`docs/workflow.md`](docs/workflow.md): fluxo de desenvolvimento, uso de IA e convenções de Git.
-- `docs/project/prd.md`, `hld.md` e `lld.md`: criar quando essas etapas forem necessárias; não manter documentos vazios.
+- `docs/project/hld.md` e `lld.md`: criar quando essas etapas forem necessárias; não manter documentos vazios.
 - `docs/adr/`: decisões arquiteturais, conforme as convenções em `docs/workflow.md`.
 
 ## Design

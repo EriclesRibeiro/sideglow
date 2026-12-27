@@ -22,7 +22,7 @@ Encontrar um item atribuído, entender seu estado e prioridade e, se necessário
 
 - Design do MVP fechado para handoff: **10 pranchas** em **Conceitos de interface**, **2 pranchas** no **Design System**, 57 variáveis e 5 componentes.
 - Direção visual aprovada para implementação; o arquivo é estático e ainda não possui protótipo clicável, pois o MCP do Paper não expõe criação de interações.
-- A validação restante é de implementação e uso com dados reais, especialmente categorias de estado e iterações retornadas pela API.
+- A validação restante é de implementação e uso com dados reais, especialmente escopos e APIs do Azure e iterações por projeto; as categorias de `PR Approval` e `Cancelled` já foram confirmadas.
 
 ## Direção visual aprovada
 
@@ -52,13 +52,13 @@ Arquivo **Sideglow — conceitos de interface**. Os links abaixo são referênci
 - [Abrir os conceitos de interface](https://app.paper.design/file/01MAJ716WPYBMGQ7PPRBM1DEXH/Pa1)
 - [Abrir o Design System](https://app.paper.design/file/01MAJ716WPYBMGQ7PPRBM1DEXH/Pa3)
 - A página antiga **Design System** foi renomeada para **Conceitos de interface**; a página **Design System** agora separa fundamentos e componentes.
-- **Sideglow — Espaço de trabalho:** card da organização, projetos, filtros de tipo/estado, configurações, lista agrupada e detalhes persistentes. O cabeçalho usa `assets/brand/sideglow-mark.svg`, sincronização, atualização e controles da janela.
+- **Sideglow — Espaço de trabalho:** card da organização, projetos, filtros de projeto, sprint, tipo e estado, configurações, lista agrupada e detalhes persistentes. O cabeçalho usa `assets/brand/sideglow-mark.svg`, sincronização, atualização e controles da janela.
 - A lista diferencia Tarefas de Bugs por cor e texto, e exibe o estado em badge pela categoria do Azure. O filtro de estado usa os nomes do processo: To do, Backlog, In progress (6 itens), PR Approval, Cancelled e Done. O padrão **Ativos** mantém To do, Backlog, In progress e PR Approval marcados; Cancelled e Done ficam fora. A seleção usa fundo cinza-azulado claro e marcador navy; “Todos os projetos” está selecionado, por isso os três grupos aparecem. O cabeçalho de Projetos inclui um controle visual para recolher a sidebar.
 - O painel de detalhes começa pelo estado e tipo, destaca o título e segue com projeto, prioridade, atualização, descrição, tags, área e iteração. Estado e tipo usam os mesmos badges da lista; o “×” de fechar foi removido porque o painel é persistente.
 - A revisão tipográfica usa Inter: 12–13 px para metadados e texto auxiliar, 14 px para texto de tabela e seções, 24 px para título do item/painel e 26 px para títulos de página. Menu e detalhes usam neutros claros e o centro fica branco; os badges têm fundos próprios por tipo.
 - O mockup usa seis itens fictícios (4 Tasks e 2 Bugs) distribuídos em três projetos; filtros e contagens são coerentes.
-- **Sideglow · B — Estados essenciais:** exemplos de carregamento, erro com nova tentativa e ausência de itens ativos. O estado de erro não apresenta dados locais como atuais.
-- **Sideglow · B — Configuração:** diálogo com organização, PAT mascarado, validação de acesso e estados de conexão. Conectado usa verde; expirado, âmbar; inválido, vermelho; não conectado, neutro. As variações são mutuamente exclusivas na interface real. O PAT de demonstração é fictício e permanece mascarado.
+- **Sideglow — Estados essenciais:** exemplos de carregamento, erro com nova tentativa e ausência de itens ativos. O estado de erro não apresenta dados locais como atuais.
+- **Sideglow — Configuração:** diálogo com organização, PAT mascarado, validação de acesso e estados de conexão. Conectado usa verde; expirado, âmbar; inválido, vermelho; não conectado, neutro. As variações são mutuamente exclusivas na interface real. O PAT de demonstração é fictício e permanece mascarado.
 - **Design System:** 57 variáveis para cores semânticas, Inter (escala-base 12/14/24/26 px; `--font-size-meta` adiciona 13 px para tabela, filtros e metadados), pesos, alturas, espaçamento, foco e raios; componentes `Button`, `TextField`, `ConnectionStatus`, `WorkItemTypeBadge` e `WorkItemStateBadge`, com exemplos de uso e contraste revisado.
 - **Sideglow — Primeiro uso:** onboarding real sem dados fictícios, com passos para informar a organização, criar um PAT somente leitura e validar; CTA “Configurar conexão”.
 - **Sideglow — Sessão e consulta:** folha de estados reais com conexão expirada, token inválido, atualização mantendo os dados visíveis, resultado parcial (2 de 3 projetos), busca sem resultados e filtro sem resultados.
@@ -77,14 +77,14 @@ Arquivo **Sideglow — conceitos de interface**. Os links abaixo são referênci
 - Categorias: `Proposed` (neutro; ex.: To do, New, Approved), `InProgress` (azul; ex.: Active, Committed, In progress), `Resolved` (âmbar; ex.: Resolved, Ready for testing), `Completed` (verde; ex.: Done, Closed, Completed) e `Removed` (neutro; ex.: Removed). Categoria ausente ou desconhecida usa tom neutro.
 - O rótulo exibido é sempre o nome original do estado no Azure DevOps, preservando a linguagem do processo. O badge `WorkItemStateBadge` recebe `stateCategory` e `label` separadamente.
 - Os tokens `--color-work-item-state-*` e `--color-work-item-state-*-bg` ficam separados dos tokens de conexão, seleção e tipo. `Completed` reutiliza o verde de sucesso; `Proposed` e `Removed` usam neutros distintos.
-- O padrão **Ativos** seleciona estados cuja `stateCategory` não é `Completed` nem `Removed`. No mockup, `Cancelled` e `Done` ficam fora; `PR Approval` é tratado como estado ativo até a validação dos metadados reais.
-- **A confirmar na implementação:** as categorias de `PR Approval` e `Cancelled` no processo real. Elas devem ser lidas dos metadados de estados do processo via API; não inferir pela palavra “Cancelled” nem tratar como erro de conexão.
-- **Design fechado para V1:** estados, filtros, paleta, configuração, janela compacta, conteúdo extremo e estados de interação estão especificados no Paper. A próxima validação é comportamental e com dados reais do Azure, não mais de layout.
+- O padrão **Ativos** seleciona estados cuja `stateCategory` não é `Completed` nem `Removed`. No mockup, `Cancelled` e `Done` ficam fora; `PR Approval` fica ativo porque pertence a `Resolved`.
+- **Confirmado no processo:** `PR Approval` pertence a `Resolved` (âmbar) e `Cancelled` pertence a `Removed` (neutro). A implementação deve ler `stateCategory` dos metadados do Azure, sem inferir pelo nome.
+- **Design fechado para V1:** estados, filtros de projeto e sprint, paleta, configuração, janela compacta, conteúdo extremo e estados de interação estão especificados no Paper. A próxima validação é comportamental e com dados reais do Azure, não mais de layout.
 
 ## Sprint por projeto
 
 - A sprint é uma dimensão do **projeto selecionado**, não um filtro global. Com **Todos os projetos** selecionado, a seção SPRINT não aparece.
-- Ao selecionar um projeto, a sidebar mostra a seção **SPRINT** com as iterações daquele projeto. O padrão é a **sprint atual**; o menu oferece “Sprint atual”, as demais sprints do projeto e “Todas as sprints”.
+- Ao selecionar um projeto, a sidebar mostra a seção **SPRINT** com as iterações daquele projeto. O padrão é a **sprint atual** — a iteração do projeto cujo período inclui a data atual, sem depender de time; o menu oferece “Sprint atual”, as demais sprints do projeto e “Todas as sprints”.
 - Trocar de projeto redefine a sprint para a sprint atual do novo projeto. A escolha pode ser salva localmente por projeto.
 - A lista, o subtítulo, o chip de resumo e as contagens de tipo/estado refletem o projeto + sprint selecionados; as contagens da lista de projetos continuam sendo o total de cada projeto.
 - Projeto sem iterações mostra o seletor desabilitado com “Sem sprints”. Sprint sem itens usa o estado vazio contextual, sem sugerir falha de conexão.
@@ -95,7 +95,7 @@ Usar dados fictícios explicitamente tratados como exemplo. Em cada tela, os tot
 
 ## Restrições do MVP
 
-Windows; uma organização do Azure DevOps Services; itens atribuídos à identidade do PAT; leitura sem alterações; Tasks e Bugs; filtros por projeto, sprint do projeto selecionado, tipo e estado; busca por título/ID; ordenação por prioridade e depois atualização; detalhes com descrição, tags, caminho de área e iteração; atualização ao abrir e manual. Comentários são opcionais e condicionais. Releases, edição, notificações e persistência dos work items estão fora do MVP.
+Windows; uma organização do Azure DevOps Services; itens atribuídos à identidade do PAT; leitura sem alterações; Tasks e Bugs; filtros por projeto, sprint do projeto selecionado, tipo e estado; busca por título/ID; ordenação por prioridade e depois atualização; detalhes com descrição, tags, caminho de área e iteração; atualização ao abrir e manual. Comentários ficam fora da V1 e serão reavaliados depois. Releases, edição, notificações e persistência dos work items estão fora do MVP.
 
 ## Estados essenciais para a direção escolhida
 
