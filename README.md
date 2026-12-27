@@ -19,6 +19,12 @@ O design do MVP está fechado para handoff no Paper:
 
 As decisões visuais, a paleta semântica, os estados e as regras de filtro por projeto e sprint estão em [`docs/design.md`](docs/design.md).
 
+Os links do Paper são referências de design. O acesso é controlado pelo compartilhamento do arquivo no Paper; para consulta pública sem risco de edição, use preferencialmente um link de visualização ou um export somente leitura.
+
+## Licença
+
+Este projeto está licenciado sob a [MIT License](LICENSE).
+
 ## Desenvolvimento
 
 O workspace ainda não define uma stack de implementação. Consulte o brief e os documentos de engenharia antes de escolher tecnologias ou começar a implementação. As instruções para agentes de código estão em [`AGENTS.md`](AGENTS.md).
