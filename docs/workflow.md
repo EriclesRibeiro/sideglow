@@ -41,7 +41,7 @@ Para mudanças pequenas, as etapas podem ser combinadas; não pule a verificaç�
 - Use branches curtas para trabalho, com prefixos descritivos, por exemplo `feat/azure-work-items`, `fix/retry-error` e `docs/engineering-workflow`.
 - Evite desenvolver diretamente em `main`; integre mudanças revisadas e verificadas.
 - Não faça push, rebase de branches compartilhadas ou alteração do branch padrão do provedor sem solicitação e configuração adequada.
-- A `main` é protegida por ruleset no GitHub: mudanças entram por PR, exigem uma aprovação e resolução das conversas; aprovações antigas são descartadas quando novos commits são enviados. Push direto, force-push e exclusão da branch são bloqueados.
+- A `main` é protegida por ruleset no GitHub: mudanças entram por PR, exigem uma aprovação e resolução das conversas; aprovações antigas são descartadas quando novos commits são enviados. O mantenedor do repositório tem exceção para merge de PRs próprios. Push direto, force-push e exclusão da branch são bloqueados.
 - Não há checks de CI obrigatórios configurados ainda; adicione-os à proteção quando houver workflows estáveis no repositório.
 - Formato de commit: Conventional Commits, `<type>[optional scope]: <description>`, por exemplo `feat(work-items): filtre itens por projeto`, `fix(auth): trate token expirado` ou `docs: esclareça fluxo de engenharia`.
 - Tipos usuais: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci` e `chore`. Use `!` e um rodapé `BREAKING CHANGE:` para mudanças incompatíveis.
