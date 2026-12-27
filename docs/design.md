@@ -47,7 +47,7 @@ A tela principal e os estados foram preparados para validar o fluxo de localizar
 
 ## Artefatos no Paper
 
-Arquivo **Sideglow — conceitos de interface**:
+Arquivo **Sideglow — conceitos de interface**. Os links abaixo são referências de design; quem pode visualizar ou editar depende das permissões de compartilhamento do arquivo no Paper.
 
 - [Abrir os conceitos de interface](https://app.paper.design/file/01MAJ716WPYBMGQ7PPRBM1DEXH/Pa1)
 - [Abrir o Design System](https://app.paper.design/file/01MAJ716WPYBMGQ7PPRBM1DEXH/Pa3)
